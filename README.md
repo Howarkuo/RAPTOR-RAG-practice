@@ -2,6 +2,11 @@
 
 ![Screenshot 2026-06-19 at 3.35.54 PM](https://hackmd.io/_uploads/r1qvWuMMfe.png)
 
+| Retrieval Method | Mechanism | Computing Resource Impact |
+| :--- | :--- | :--- |
+| **Collapsed Tree** | Flattens all nodes (leaf nodes/chunks + all recursive summary nodes across all layers) into a single flat vector index. Retrieval is done via a single standard k-NN (Cosine/Dot Product) search across the entire pool. | **Lower CPU/GPU overhead per query.**<br><br>It behaves exactly like traditional Naive RAG but with a larger corpus of text (chunks + summaries), completely avoiding multi-step graph navigation. |
+| **Tree Traversal** | Starts at the root/top layer nodes, selects the best matching summaries, moves down to their child nodes, and recursively navigates down the tree to find the most relevant information. | **Higher computational cost.**<br><br>It requires multiple sequential layers of embedding comparisons and conditional logic to traverse the tree pathing, making it slower and more complex to execute per query. |
+
 ### Summary Checklist to Complete RAPTOR:
 [x] Naive RAG Baseline
 
